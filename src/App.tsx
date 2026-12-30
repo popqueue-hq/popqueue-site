@@ -2,6 +2,7 @@ import "@fontsource/instrument-serif/400-italic.css"
 
 import { Badge } from "@/components/ui/badge"
 import { Header } from "@/components/site/header"
+import { BRAND_NAME } from "@/lib/brand"
 import { About, EarlyAccess, Footer } from "@/components/site/sections"
 import { CityStrip, FloatingChips, RotatingWord, ScrollCue } from "@/components/site/hero-extras"
 
@@ -33,7 +34,7 @@ function Hero() {
         </h1>
 
         <p className="mt-5 max-w-lg text-lg leading-relaxed tracking-wide text-balance text-muted-foreground">
-          Zaiika remembers every order, bill and rupee, so you always know how your restaurant is really doing.
+          {BRAND_NAME} remembers every order, bill and rupee, so you always know how your restaurant is really doing.
         </p>
         <CityStrip />
 

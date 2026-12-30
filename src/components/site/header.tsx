@@ -2,6 +2,7 @@ import { Menu, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { Logo } from "@/components/site/logo"
+import { BRAND_NAME } from "@/lib/brand"
 
 const SECTIONS = [
   { id: "top", label: "Home" },
@@ -73,7 +74,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-18 sm:px-6">
-        <a href="#top" aria-label="Zaiika home" onClick={() => setOpen(false)}>
+        <a href="#top" aria-label={`${BRAND_NAME} home`} onClick={() => setOpen(false)}>
           <Logo />
         </a>
 

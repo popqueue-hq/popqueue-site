@@ -1,6 +1,6 @@
-import lockup from "@/assets/zaiika-lockup.svg"
+import { BRAND_NAME } from "@/lib/brand"
 
-// The Zaiika lockup: a block-print stamp with a turmeric Z, beside the ink-textured "Zaiika" wordmark in jamun.
+// The brand's name as live text, so it follows src/lib/brand.ts. A new logo mark joins it once one is designed.
 export function Logo() {
-  return <img src={lockup} alt="Zaiika" width={884} height={248} className="h-10 w-auto sm:h-11" />
+  return <span className="font-heading text-2xl font-semibold tracking-tight text-primary sm:text-[1.7rem]">{BRAND_NAME}</span>
 }
