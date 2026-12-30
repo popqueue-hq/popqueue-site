@@ -2,7 +2,7 @@
 export const BRAND_NAME = "PopQueue"
 
 // The site's public address when SITE_URL isn't set for the build.
-export const DEFAULT_SITE_URL = "https://popqueuehq.com"
+export const DEFAULT_SITE_URL = "https://popqueue.in"
 
 // The address with no trailing slash, from the configured value or the default.
 export function siteUrl(configured: string | undefined): string {
