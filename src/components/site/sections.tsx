@@ -1,6 +1,7 @@
 import { ChefHat, IndianRupee, Sparkles, Store } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
+import { Logo } from "@/components/site/logo"
 import { Waitlist } from "@/components/site/waitlist"
 import { BRAND_NAME } from "@/lib/brand"
 
@@ -83,8 +84,9 @@ export function Footer() {
   return (
     <footer id="contact" className="border-t border-border px-4 py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-muted-foreground sm:flex-row sm:px-2">
-        <p>
-          <span className="font-medium text-foreground">{BRAND_NAME}</span> · Built with care in India
+        <p className="flex items-center gap-2">
+          <Logo className="h-5 sm:h-5" />
+          <span aria-hidden>·</span> Built with care in India
         </p>
         <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-foreground">
           {CONTACT_EMAIL}
