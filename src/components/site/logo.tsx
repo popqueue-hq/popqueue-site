@@ -1,6 +1,18 @@
+import wordmarkUrl from "@/assets/brand/popqueue-wordmark-plum.svg"
 import { BRAND_NAME } from "@/lib/brand"
+import { cn } from "@/lib/utils"
 
-// The brand's name as live text, so it follows src/lib/brand.ts. A new logo mark joins it once one is designed.
-export function Logo() {
-  return <span className="font-heading text-2xl font-semibold tracking-tight text-primary sm:text-[1.7rem]">{BRAND_NAME}</span>
+// The approved pop-dot wordmark, used as drawn (never set in a font). The name from src/lib/brand.ts is its text
+// alternative, so screen readers and search engines still read it.
+export function Logo({ className }: { className?: string }) {
+  return (
+    <img
+      src={wordmarkUrl}
+      alt={BRAND_NAME}
+      width={1440}
+      height={330}
+      draggable={false}
+      className={cn("block h-8 w-auto select-none sm:h-9", className)}
+    />
+  )
 }
