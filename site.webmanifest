@@ -1,6 +1,6 @@
 {
-  "name": "Zaiika",
-  "short_name": "Zaiika",
+  "name": "%BRAND%",
+  "short_name": "%BRAND%",
   "description": "The brain behind your restaurant, built for restaurants in India.",
   "start_url": "/",
   "display": "standalone",

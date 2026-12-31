@@ -50,7 +50,7 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Zaiika light theme, matching the app. Every text and background pair is checked by scripts/check-contrast.mjs. */
+/* The site's light theme, matching the app. Every text and background pair is checked by scripts/check-contrast.mjs. */
 :root {
     --jamun: #6b359b;
     --jamun-deep: #57297f;
