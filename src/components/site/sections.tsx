@@ -5,7 +5,7 @@ import { Logo } from "@/components/site/logo"
 import { Waitlist } from "@/components/site/waitlist"
 import { BRAND_NAME } from "@/lib/brand"
 
-const CONTACT_EMAIL = "hello@zaiika.com"
+const CONTACT_EMAIL = "hello@popqueue.in"
 
 type Pillar = { icon: LucideIcon; title: string; text: string }
 
