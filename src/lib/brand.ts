@@ -13,8 +13,15 @@ export function siteUrl(configured: string | undefined): string {
 export const CONTACT_EMAIL = "hello@popqueue.in"
 
 // The launch plan, written once: the beta with restaurants, then the public launch.
-export const BETA_START = "15 February 2027"
-export const PUBLIC_LAUNCH = "1 March 2027"
+export const BETA_START = "1 February 2027"
+export const BETA_END = "1 April 2027"
+export const PUBLIC_LAUNCH = "1 April 2027"
+// Short forms for tight spaces such as the hero line.
+export const BETA_RANGE_SHORT = "Beta 1 Feb – 1 Apr 2027"
+
+// What beta restaurants get.
+export const BETA_OFFER = "Essentials plan free for 3 months"
+export const BETA_OFFER_SHORT = "Essentials free for 3 months"
 
 // A prefilled email for restaurants joining the beta; there is no form backend.
 const BETA_SUBJECT = `Join the ${BRAND_NAME} beta`
@@ -26,7 +33,7 @@ const BETA_BODY = [
   "Restaurant name:",
   "City:",
   "Number of outlets:",
-  "Phone (WhatsApp):",
+  "Phone:",
   "",
   "Thanks",
 ].join("\n")

@@ -1,143 +1,34 @@
-import { ArrowRight, Menu, X } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
-
+import { Button } from "@/components/ui/button"
 import { Logo } from "@/components/site/logo"
-import { BETA_START, BRAND_NAME, PUBLIC_LAUNCH } from "@/lib/brand"
+import { BRAND_NAME } from "@/lib/brand"
 
-const SECTIONS = [
-  { id: "top", label: "Home" },
-  { id: "product", label: "What we're building" },
-  { id: "beta", label: "Join the beta" },
-  { id: "contact", label: "Contact" },
+const LINKS = [
+  { href: "#product", label: "Product" },
+  { href: "#beta", label: "Beta" },
+  { href: "#contact", label: "Contact" },
 ]
 
-// The section being read is the last one whose top has passed 35% of the screen. A clicked link stays
-// highlighted until its scroll finishes, so a short last section is not overtaken by the footer.
-function useActiveSection() {
-  const [active, setActive] = useState(SECTIONS[0].id)
-  const clicked = useRef<string | null>(null)
-
-  useEffect(() => {
-    let release: number | undefined
-    const update = () => {
-      if (clicked.current) {
-        window.clearTimeout(release)
-        release = window.setTimeout(() => (clicked.current = null), 150)
-        return
-      }
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
-      if (atBottom) {
-        setActive(SECTIONS[SECTIONS.length - 1].id)
-        return
-      }
-      const line = window.innerHeight * 0.35
-      let current = SECTIONS[0].id
-      for (const { id } of SECTIONS) {
-        const element = document.getElementById(id)
-        if (element && element.getBoundingClientRect().top <= line) current = id
-      }
-      setActive(current)
-    }
-    // Any in-page link (nav, logo or a button in the page) marks its section as the one being read.
-    const onLinkClick = (event: MouseEvent) => {
-      const link = (event.target as Element).closest?.('a[href^="#"]')
-      const id = link?.getAttribute("href")?.slice(1)
-      if (id && SECTIONS.some((section) => section.id === id)) {
-        clicked.current = id
-        setActive(id)
-      }
-    }
-    update()
-    document.addEventListener("click", onLinkClick)
-    window.addEventListener("scroll", update, { passive: true })
-    window.addEventListener("resize", update)
-    return () => {
-      window.clearTimeout(release)
-      document.removeEventListener("click", onLinkClick)
-      window.removeEventListener("scroll", update)
-      window.removeEventListener("resize", update)
-    }
-  }, [])
-
-  return active
-}
-
 export function Header() {
-  const active = useActiveSection()
-  const [open, setOpen] = useState(false)
-
-  const linkClass = (id: string) =>
-    `rounded-full px-3.5 py-1.5 text-sm transition-colors ${
-      active === id ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"
-    }`
-
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-      <BetaBanner />
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-18 sm:px-6">
-        <a href="#top" aria-label={`${BRAND_NAME} home`} onClick={() => setOpen(false)}>
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/90 px-5 backdrop-blur-md sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6">
+        <a href="#top" aria-label={`${BRAND_NAME} home`}>
           <Logo />
         </a>
 
-        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
-          {SECTIONS.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined} className={linkClass(id)}>
-              {label}
-            </a>
-          ))}
-        </nav>
-
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((value) => !value)}
-          className="flex size-10 items-center justify-center rounded-full border border-border text-foreground md:hidden"
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        <div className="flex items-center gap-8">
+          <nav aria-label="Sections" className="hidden items-center gap-7 md:flex">
+            {LINKS.map(({ href, label }) => (
+              <a key={href} href={href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                {label}
+              </a>
+            ))}
+          </nav>
+          <Button asChild className="h-9 rounded-md px-4">
+            <a href="#beta">Join the beta</a>
+          </Button>
+        </div>
       </div>
-
-      {open && (
-        <nav id="mobile-nav" aria-label="Sections" className="border-t border-border px-4 pt-2 pb-4 md:hidden">
-          {SECTIONS.map(({ id, label }) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              onClick={() => setOpen(false)}
-              aria-current={active === id ? "true" : undefined}
-              className={`block rounded-lg px-3 py-3 text-base ${
-                active === id ? "bg-secondary text-foreground" : "text-muted-foreground"
-              }`}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-      )}
     </header>
-  )
-}
-
-// A slim strip above the header that carries the launch dates on every screen.
-function BetaBanner() {
-  return (
-    <div className="bg-primary px-4 py-2 text-center text-xs text-primary-foreground sm:text-sm">
-      <p className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1">
-        <span>
-          <span className="font-semibold">Beta opens {BETA_START}</span>
-          <span aria-hidden> · </span>
-          Public launch {PUBLIC_LAUNCH}
-        </span>
-        <a
-          href="#beta"
-          className="hidden items-center gap-1 font-medium underline underline-offset-4 hover:no-underline sm:inline-flex"
-        >
-          Join the beta
-          <ArrowRight aria-hidden className="size-3.5" />
-        </a>
-      </p>
-    </div>
   )
 }

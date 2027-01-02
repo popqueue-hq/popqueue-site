@@ -1,59 +1,60 @@
-import "@fontsource/instrument-serif/400-italic.css"
-
 import { ArrowRight } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
+import ownerHomeUrl from "@/assets/product/owner-home.webp"
+import ownerHomeSmallUrl from "@/assets/product/owner-home-small.webp"
 import { Button } from "@/components/ui/button"
 import { Header } from "@/components/site/header"
-import { BETA_START, BRAND_NAME } from "@/lib/brand"
-import { About, JoinBeta, Footer } from "@/components/site/sections"
-import { CityStrip, FloatingChips, RotatingWord, ScrollCue } from "@/components/site/hero-extras"
+import { Product, JoinBeta, Footer } from "@/components/site/sections"
+import { BETA_OFFER_SHORT, BETA_RANGE_SHORT, BRAND_NAME } from "@/lib/brand"
 
 function Hero() {
   return (
-    <section id="top" className="relative isolate flex min-h-[max(100svh,40rem)] flex-col overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="hero-wash" />
-      </div>
-      <FloatingChips />
+    <section id="top" className="px-5 pt-32 pb-20 sm:px-8 sm:pt-40 sm:pb-28">
+      <div className="mx-auto max-w-6xl">
+        <div className="max-w-2xl">
+          <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            Run your restaurant, smarter.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+            Billing, kitchen, stock and your team in one place, so you always know how the day is going.
+          </p>
 
-      <div className="flex flex-1 flex-col items-center justify-center px-4 pt-40 pb-16 sm:pt-44 text-center">
-        <Badge
-          variant="outline"
-          className="mb-7 h-auto max-w-full gap-2 rounded-full border-border bg-card/80 px-3.5 py-1.5 text-xs font-normal whitespace-normal text-foreground backdrop-blur min-[400px]:text-sm sm:px-4"
-        >
-          <span aria-hidden className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
-            <span className="relative inline-flex size-2 rounded-full bg-primary" />
-          </span>
-          The brain behind your restaurant
-          <span aria-hidden className="hidden h-3.5 w-px bg-border sm:inline" />
-          <span className="hidden text-muted-foreground sm:inline">Beta opens {BETA_START}</span>
-        </Badge>
+          <div className="mt-9 flex flex-col gap-3 min-[420px]:flex-row">
+            <Button asChild size="lg" className="h-11 rounded-md px-5 text-base">
+              <a href="#beta">
+                Join the beta
+                <ArrowRight aria-hidden data-icon="inline-end" />
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-11 rounded-md px-5 text-base">
+              <a href="#product">See the product</a>
+            </Button>
+          </div>
 
-        <h1 className="font-heading max-w-3xl text-[2.5rem] leading-[1.1] font-semibold tracking-tight text-balance min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
-          Run your restaurant, <span className="serif-italic text-[1.08em]"><RotatingWord /></span>
-        </h1>
-
-        <p className="mt-5 max-w-lg text-lg leading-relaxed tracking-wide text-balance text-muted-foreground">
-          {BRAND_NAME} remembers every order, bill and rupee, so you always know how your restaurant is really doing.
-        </p>
-
-        <div className="mt-8 flex w-full max-w-xs flex-col gap-3 min-[420px]:max-w-none min-[420px]:flex-row min-[420px]:justify-center">
-          <Button asChild size="lg" className="h-11 rounded-md px-5 text-base">
-            <a href="#beta">
-              Join the beta
-              <ArrowRight aria-hidden data-icon="inline-end" />
-            </a>
-          </Button>
-          <Button asChild variant="outline" size="lg" className="h-11 rounded-md bg-card/80 px-5 text-base">
-            <a href="#product">See what's inside</a>
-          </Button>
+          <p className="mt-6 flex items-center gap-2.5 text-sm text-muted-foreground">
+            <span aria-hidden className="size-2 shrink-0 rounded-full bg-[var(--coral)]" />
+            <span>
+              {BETA_RANGE_SHORT} <span aria-hidden>·</span> {BETA_OFFER_SHORT}
+            </span>
+          </p>
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">Beta restaurants use the Essentials plan free until launch.</p>
-        <CityStrip />
-        <ScrollCue />
 
+        <figure className="mt-16 sm:mt-20">
+          <div className="overflow-hidden rounded-lg border border-border bg-card shadow-[0_1px_2px_rgb(29_27_34/0.04),0_12px_40px_-12px_rgb(29_27_34/0.12)]">
+            {/* Phones get a close crop of the same screen, so the numbers stay readable. */}
+            <picture>
+              <source media="(min-width: 640px)" srcSet={ownerHomeUrl} width={1440} height={740} />
+              <img
+                src={ownerHomeSmallUrl}
+                alt={`The ${BRAND_NAME} owner home screen: today's sales, bills, average bill, sales by hour and a discounts check`}
+                width={600}
+                height={480}
+                className="block h-auto w-full"
+              />
+            </picture>
+          </div>
+          <figcaption className="mt-3 text-xs text-muted-foreground">Owner home screen. Sample data.</figcaption>
+        </figure>
       </div>
     </section>
   )
@@ -65,7 +66,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <About />
+        <Product />
         <JoinBeta />
       </main>
       <Footer />
