@@ -77,7 +77,7 @@ export function ScrollCue() {
   return (
     <a
       href="#product"
-      className="absolute bottom-[max(14vh,7rem)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-xs text-muted-foreground hover:text-foreground [@media(max-height:640px)]:hidden"
+      className="mt-10 flex flex-col items-center gap-1 text-xs text-muted-foreground hover:text-foreground [@media(max-height:640px)]:hidden"
     >
       Scroll
       <ChevronDown aria-hidden className="size-5 animate-bounce motion-reduce:animate-none" />

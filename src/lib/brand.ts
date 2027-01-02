@@ -8,3 +8,27 @@ export const DEFAULT_SITE_URL = "https://popqueue.in"
 export function siteUrl(configured: string | undefined): string {
   return (configured?.trim() || DEFAULT_SITE_URL).replace(/\/+$/, "")
 }
+
+// Where restaurants write to us.
+export const CONTACT_EMAIL = "hello@popqueue.in"
+
+// The launch plan, written once: the beta with restaurants, then the public launch.
+export const BETA_START = "15 February 2027"
+export const PUBLIC_LAUNCH = "1 March 2027"
+
+// A prefilled email for restaurants joining the beta; there is no form backend.
+const BETA_SUBJECT = `Join the ${BRAND_NAME} beta`
+const BETA_BODY = [
+  `Hi ${BRAND_NAME} team,`,
+  "",
+  "I'd like to join the beta.",
+  "",
+  "Restaurant name:",
+  "City:",
+  "Number of outlets:",
+  "Phone (WhatsApp):",
+  "",
+  "Thanks",
+].join("\n")
+
+export const BETA_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(BETA_SUBJECT)}&body=${encodeURIComponent(BETA_BODY)}`

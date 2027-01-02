@@ -9,7 +9,7 @@ const WAITLIST_EMAIL_FIELD = "entry.1414753828"
 
 type Status = "idle" | "sending" | "done" | "error"
 
-export function Waitlist({ id }: { id: string }) {
+export function Waitlist({ id, label = "Get launch updates" }: { id: string; label?: string }) {
   const [email, setEmail] = useState("")
   const [status, setStatus] = useState<Status>("idle")
 
@@ -29,7 +29,7 @@ export function Waitlist({ id }: { id: string }) {
   if (status === "done") {
     return (
       <p className="text-base text-foreground" role="status">
-        You're on the list. We'll be in touch.
+        You're on the list. We'll write when we launch.
       </p>
     )
   }
@@ -37,7 +37,7 @@ export function Waitlist({ id }: { id: string }) {
   return (
     <form
       onSubmit={submit}
-      className="flex w-full max-w-md flex-col gap-2 rounded-xl border border-border bg-card p-2 shadow-lg focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/25 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-1.5 min-[420px]:p-1.5"
+      className="flex w-full max-w-md flex-col gap-2 rounded-lg border border-border bg-card p-2 shadow-lg focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/25 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-1.5 min-[420px]:p-1.5"
     >
       <label htmlFor={id} className="sr-only">
         Email address
@@ -55,10 +55,10 @@ export function Waitlist({ id }: { id: string }) {
       <Button
         type="submit"
         size="lg"
-        className="h-11 w-full shrink-0 rounded-lg bg-primary px-5 text-base text-primary-foreground hover:bg-primary-hover min-[420px]:w-auto"
+        className="h-11 w-full shrink-0 rounded-md bg-primary px-5 text-base text-primary-foreground hover:bg-primary-hover min-[420px]:w-auto"
         disabled={status === "sending"}
       >
-        {status === "sending" ? "Joining…" : "Get early access"}
+        {status === "sending" ? "Sending…" : label}
       </Button>
       {status === "error" && (
         <span className="sr-only" role="alert">

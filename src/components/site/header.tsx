@@ -1,13 +1,13 @@
-import { Menu, X } from "lucide-react"
+import { ArrowRight, Menu, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { Logo } from "@/components/site/logo"
-import { BRAND_NAME } from "@/lib/brand"
+import { BETA_START, BRAND_NAME, PUBLIC_LAUNCH } from "@/lib/brand"
 
 const SECTIONS = [
   { id: "top", label: "Home" },
   { id: "product", label: "What we're building" },
-  { id: "early-access", label: "Early access" },
+  { id: "beta", label: "Join the beta" },
   { id: "contact", label: "Contact" },
 ]
 
@@ -73,6 +73,7 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
+      <BetaBanner />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-18 sm:px-6">
         <a href="#top" aria-label={`${BRAND_NAME} home`} onClick={() => setOpen(false)}>
           <Logo />
@@ -116,5 +117,27 @@ export function Header() {
         </nav>
       )}
     </header>
+  )
+}
+
+// A slim strip above the header that carries the launch dates on every screen.
+function BetaBanner() {
+  return (
+    <div className="bg-primary px-4 py-2 text-center text-xs text-primary-foreground sm:text-sm">
+      <p className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <span>
+          <span className="font-semibold">Beta opens {BETA_START}</span>
+          <span aria-hidden> · </span>
+          Public launch {PUBLIC_LAUNCH}
+        </span>
+        <a
+          href="#beta"
+          className="hidden items-center gap-1 font-medium underline underline-offset-4 hover:no-underline sm:inline-flex"
+        >
+          Join the beta
+          <ArrowRight aria-hidden className="size-3.5" />
+        </a>
+      </p>
+    </div>
   )
 }

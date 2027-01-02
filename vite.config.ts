@@ -4,14 +4,19 @@ import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig, loadEnv, type Plugin } from "vite"
 
-import { BRAND_NAME, siteUrl } from "./src/lib/brand"
+import { BETA_START, BRAND_NAME, PUBLIC_LAUNCH, siteUrl } from "./src/lib/brand"
 
 const MANIFEST_PATH = "/site.webmanifest"
 
-// The page's title and meta tags and the install manifest name the brand and the site's address from src/lib/brand.ts
-// and SITE_URL, so a new name or domain is one line. The manifest is written from site.webmanifest at the root.
+// The page's title and meta tags and the install manifest name the brand, the launch dates and the site's address from
+// src/lib/brand.ts and SITE_URL, so a new name, date or domain is one line. The manifest is written from site.webmanifest at the root.
 function brandPlugin(url: string): Plugin {
-  const fill = (text: string) => text.replaceAll("%BRAND%", BRAND_NAME).replaceAll("%SITE_URL%", url)
+  const fill = (text: string) =>
+    text
+      .replaceAll("%BRAND%", BRAND_NAME)
+      .replaceAll("%BETA_START%", BETA_START)
+      .replaceAll("%PUBLIC_LAUNCH%", PUBLIC_LAUNCH)
+      .replaceAll("%SITE_URL%", url)
   const manifest = () => fill(readFileSync(path.resolve(import.meta.dirname, "site.webmanifest"), "utf8"))
   return {
     name: "brand",
