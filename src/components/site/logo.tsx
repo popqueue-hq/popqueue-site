@@ -12,7 +12,7 @@ export function Logo({ className }: { className?: string }) {
       width={1440}
       height={330}
       draggable={false}
-      className={cn("block h-8 w-auto select-none sm:h-9", className)}
+      className={cn("block h-7 w-auto select-none sm:h-8", className)}
     />
   )
 }

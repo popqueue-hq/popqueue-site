@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig, loadEnv, type Plugin } from "vite"
 
-import { BETA_START, BRAND_NAME, PUBLIC_LAUNCH, siteUrl } from "./src/lib/brand"
+import { BETA_END, BETA_START, BRAND_NAME, PUBLIC_LAUNCH, siteUrl } from "./src/lib/brand"
 
 const MANIFEST_PATH = "/site.webmanifest"
 
@@ -15,6 +15,7 @@ function brandPlugin(url: string): Plugin {
     text
       .replaceAll("%BRAND%", BRAND_NAME)
       .replaceAll("%BETA_START%", BETA_START)
+      .replaceAll("%BETA_END%", BETA_END)
       .replaceAll("%PUBLIC_LAUNCH%", PUBLIC_LAUNCH)
       .replaceAll("%SITE_URL%", url)
   const manifest = () => fill(readFileSync(path.resolve(import.meta.dirname, "site.webmanifest"), "utf8"))

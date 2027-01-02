@@ -1,203 +1,119 @@
-import {
-  Boxes,
-  Check,
-  ChefHat,
-  IndianRupee,
-  LayoutGrid,
-  Mail,
-  MessagesSquare,
-  Receipt,
-  Sparkles,
-  Store,
-  ToggleRight,
-  Users,
-  BarChart3,
-  WifiOff,
-} from "lucide-react"
+import { BarChart3, Boxes, ChefHat, Mail, Receipt, Users, Wifi } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Logo } from "@/components/site/logo"
-import { Waitlist } from "@/components/site/waitlist"
-import { BETA_MAILTO, BETA_START, BRAND_NAME, CONTACT_EMAIL, PUBLIC_LAUNCH } from "@/lib/brand"
+import { BETA_MAILTO, BETA_OFFER, BETA_START, BRAND_NAME, CONTACT_EMAIL, PUBLIC_LAUNCH } from "@/lib/brand"
 
-type Pillar = { icon: LucideIcon; title: string; text: string }
-
-const PILLARS: Pillar[] = [
-  {
-    icon: ChefHat,
-    title: "Smooth service",
-    text: "The counter, the floor and the kitchen work as one, from the first order to the last bill of the night.",
-  },
-  {
-    icon: IndianRupee,
-    title: "Clarity on money",
-    text: "Know what your restaurant earned, spent and lost each day, without digging through reports.",
-  },
-  {
-    icon: Sparkles,
-    title: "AI that does the work",
-    text: `${BRAND_NAME} uses AI to take routine work off the owner's plate and point out what needs attention.`,
-  },
-  {
-    icon: Store,
-    title: "Made for India",
-    text: "Built around GST, UPI and the way Indian restaurants, cafes and cloud kitchens actually run.",
-  },
-]
-
+// What the owner gets, in outcome words. Say what it does for them, never how it works.
 type Feature = { icon: LucideIcon; title: string; text: string }
 
 const FEATURES: Feature[] = [
-  { icon: Receipt, title: "Billing with GST", text: "Quick, correct bills with GST worked out for you." },
-  { icon: ChefHat, title: "Kitchen screen", text: "Orders reach the kitchen as KOTs the moment they are taken." },
-  { icon: LayoutGrid, title: "Tables and QR ordering", text: "See every table, and let guests order from a QR code." },
-  { icon: Boxes, title: "Stock and suppliers", text: "Track stock and get an alert when a supplier's price goes up." },
-  { icon: Users, title: "Staff and payroll", text: "Attendance and payroll for your whole team in one place." },
-  { icon: BarChart3, title: "Reports", text: "Sales, costs and trends for each day and each outlet." },
-  { icon: MessagesSquare, title: `Ask ${BRAND_NAME}`, text: "Ask about your restaurant in Hindi or English and get a straight answer." },
-  { icon: WifiOff, title: "Works offline", text: "Keep billing when the internet drops; it syncs when it is back." },
+  { icon: Receipt, title: "Billing", text: "Quick, correct bills with GST, every time." },
+  { icon: ChefHat, title: "Kitchen and tables", text: "Service that keeps pace on busy nights." },
+  { icon: Boxes, title: "Stock", text: "Know what is low before it runs out." },
+  { icon: Users, title: "Team", text: "Attendance and pay, without the paperwork." },
+  { icon: BarChart3, title: "Insights", text: "Know how your restaurant is really doing." },
+  { icon: Wifi, title: "Always on", text: "Keeps running when the internet doesn't." },
 ]
 
-function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return (
-    <div className="mx-auto max-w-2xl text-center">
-      <p className="text-sm font-medium tracking-wide text-primary uppercase">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
-    </div>
-  )
+function Eyebrow({ children }: { children: string }) {
+  return <p className="text-sm font-medium text-primary">{children}</p>
 }
 
-export function About() {
+export function Product() {
   return (
-    <section id="product" className="px-4 pt-8 pb-16 sm:pt-12 sm:pb-20">
-      <SectionHeading eyebrow="What we're building" title="Your restaurant, understood" />
-      <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-muted-foreground">
-        {BRAND_NAME} keeps track of everything that happens at the counter, in the kitchen and in your accounts, and makes sense of it for you.
-      </p>
-      <div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2">
-        {PILLARS.map(({ icon: Icon, title, text }) => (
-          <div key={title} className="rounded-lg border border-border bg-card p-6 shadow-sm">
-            <div className="flex items-center gap-3">
-              <Icon aria-hidden className="size-6 shrink-0 text-primary" />
-              <h3 className="text-lg font-medium">{title}</h3>
-            </div>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{text}</p>
-          </div>
-        ))}
-      </div>
+    <section id="product" className="border-t border-border bg-secondary px-5 py-24 sm:px-8 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <div className="max-w-2xl">
+          <Eyebrow>Product</Eyebrow>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            Everything your restaurant runs on, in one place.
+          </h2>
+        </div>
 
-      <div className="mx-auto mt-16 max-w-5xl">
-        <h3 className="text-center text-2xl font-semibold tracking-tight">What's inside</h3>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="rounded-lg border border-border bg-card p-5">
-              <Icon aria-hidden className="size-5 text-primary" />
-              <p className="mt-3 font-medium">{title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+            <li key={title} className="bg-card p-7 sm:p-8">
+              <Icon aria-hidden className="size-5 text-primary" strokeWidth={1.75} />
+              <h3 className="mt-5 font-medium">{title}</h3>
+              <p className="mt-1.5 leading-relaxed text-muted-foreground">{text}</p>
             </li>
           ))}
         </ul>
-        <p className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2 text-center text-balance text-muted-foreground">
-          <ToggleRight aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
-          Every feature can be switched on or off for each outlet, so you use only what you need.
-        </p>
       </div>
     </section>
   )
 }
 
-type Step = { when: string; title: string; text: string }
+const AUDIENCE = "Restaurants, cafés, bars and cloud kitchens in India, with one outlet or many."
 
-const STEPS: Step[] = [
-  { when: "Now", title: "Write to us", text: "Send your restaurant's details and we get in touch to plan your setup." },
-  { when: BETA_START, title: "Beta starts", text: `${BRAND_NAME} goes live in beta restaurants, on the Essentials plan at no cost.` },
-  { when: PUBLIC_LAUNCH, title: "Public launch", text: `${BRAND_NAME} opens to every restaurant.` },
-]
+const PERKS = [BETA_OFFER, "Help setting up your menu, tables and staff", "A direct line to the founder"]
 
-const AUDIENCE = ["Restaurants", "Cafés", "Bars", "Cloud kitchens"]
-
-const PERKS = [
-  "The Essentials plan free until the public launch",
-  "Help setting up your menu, tables and staff",
-  "A direct line to the founder during the beta",
+const DATES = [
+  { when: BETA_START, what: "Beta begins" },
+  { when: PUBLIC_LAUNCH, what: "Public launch" },
 ]
 
 export function JoinBeta() {
   return (
-    <section id="beta" className="px-4 pt-8 pb-24 sm:pb-28">
-      <div className="mx-auto max-w-5xl rounded-lg border border-border bg-secondary px-5 py-12 sm:px-10 sm:py-14">
-        <SectionHeading eyebrow="Join the beta" title="Be one of the first restaurants on PopQueue" />
-        <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-secondary-foreground">
-          Beta opens {BETA_START}, and {BRAND_NAME} launches to everyone on {PUBLIC_LAUNCH}. We are starting with a
-          small group of outlets across India and working closely with each one.
-        </p>
+    <section id="beta" className="border-t border-border px-5 py-24 sm:px-8 sm:py-32">
+      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <Eyebrow>Beta</Eyebrow>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            Be one of the first restaurants on {BRAND_NAME}.
+          </h2>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
+            We are starting with a small group of outlets and working closely with each one.
+          </p>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
-          <div className="rounded-lg border border-border bg-card p-6">
-            <h3 className="text-lg font-medium">Who it's for</h3>
-            <p className="mt-2 leading-relaxed text-muted-foreground">Food businesses in India, with one outlet or many:</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {AUDIENCE.map((item) => (
-                <li key={item} className="rounded-md border border-border bg-background px-3 py-1 text-sm">
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="mt-7 text-lg font-medium">What you get</h3>
-            <ul className="mt-3 space-y-2.5">
-              {PERKS.map((perk) => (
-                <li key={perk} className="flex gap-2.5 leading-relaxed">
-                  <Check aria-hidden className="mt-1 size-4 shrink-0 text-primary" />
-                  {perk}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col rounded-lg border border-border bg-card p-6">
-            <h3 className="text-lg font-medium">Timeline</h3>
-            <ol className="mt-4 space-y-5">
-              {STEPS.map(({ when, title, text }, index) => (
-                <li key={title} className="relative flex gap-4">
-                  {index < STEPS.length - 1 && (
-                    <span aria-hidden className="absolute top-7 bottom-[-1.25rem] left-[0.6875rem] w-px bg-border" />
-                  )}
-                  <span className="relative mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium text-primary">{when}</p>
-                    <p className="font-medium">{title}</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-auto pt-7">
-              <Button asChild size="lg" className="h-11 w-full rounded-md px-5 text-base">
-                <a href={BETA_MAILTO}>
-                  <Mail aria-hidden data-icon="inline-start" />
-                  Join the beta
-                </a>
-              </Button>
-              <p className="mt-3 text-center text-sm text-muted-foreground">
-                Opens an email to{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="text-foreground underline underline-offset-4 hover:no-underline">
-                  {CONTACT_EMAIL}
-                </a>{" "}
-                asking your restaurant name, city, outlets and phone.
-              </p>
-            </div>
+          <div className="mt-9">
+            <Button asChild size="lg" className="h-11 rounded-md px-5 text-base">
+              <a href={BETA_MAILTO}>
+                <Mail aria-hidden data-icon="inline-start" />
+                Join the beta
+              </a>
+            </Button>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Opens an email to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-foreground underline underline-offset-4 hover:no-underline">
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-3 text-center">
-          <p className="text-secondary-foreground">Not ready to join yet? Get an email when we launch.</p>
-          <Waitlist id="email-launch-updates" />
-        </div>
+        <dl className="divide-y divide-border border-y border-border">
+          <div className="grid gap-2 py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <dt className="text-sm font-medium">Who it's for</dt>
+            <dd className="leading-relaxed text-muted-foreground">{AUDIENCE}</dd>
+          </div>
+          <div className="grid gap-2 py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <dt className="text-sm font-medium">What you get</dt>
+            <dd>
+              <ul className="space-y-1.5 leading-relaxed text-muted-foreground">
+                {PERKS.map((perk) => (
+                  <li key={perk}>{perk}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div className="grid gap-2 py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <dt className="text-sm font-medium">Dates</dt>
+            <dd>
+              <ul className="space-y-1.5 leading-relaxed">
+                {DATES.map(({ when, what }) => (
+                  <li key={what} className="grid grid-cols-[8.5rem_1fr] gap-x-3">
+                    <span className="tabular-nums">{when}</span>
+                    <span className="text-muted-foreground">{what}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   )
@@ -205,16 +121,15 @@ export function JoinBeta() {
 
 export function Footer() {
   return (
-    <footer id="contact" className="border-t border-border px-4 py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-muted-foreground sm:flex-row sm:px-2">
-        <p className="flex items-center gap-2">
-          <Logo className="h-5 sm:h-5" />
-          <span aria-hidden>·</span> Built in India, ready for the world
-        </p>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-foreground">
-          {CONTACT_EMAIL}
-        </a>
-        <p>© {new Date().getFullYear()} {BRAND_NAME}</p>
+    <footer id="contact" className="border-t border-border px-5 py-10 sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <Logo className="h-6 self-start sm:h-6 sm:self-auto" />
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-8">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-foreground">
+            {CONTACT_EMAIL}
+          </a>
+          <p>© {new Date().getFullYear()} {BRAND_NAME}</p>
+        </div>
       </div>
     </footer>
   )

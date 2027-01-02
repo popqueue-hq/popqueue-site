@@ -35,14 +35,13 @@ function ratio(a, b) {
 }
 
 const c = (name) => resolve(name)
-// The hero wash peaks at turmeric, so translucent surfaces in the hero are checked over turmeric (the worst case).
+// The page alternates white and cream sections; the header is translucent white, checked over cream (the worst case).
 const surfaces = {
   "background": c("background"),
   "card": c("card"),
-  "secondary (turmeric)": c("secondary"),
+  "secondary (cream)": c("secondary"),
   "muted": c("muted"),
-  "card/80 over turmeric": over(c("card"), 0.8, c("turmeric")),
-  "header (background/85 over turmeric)": over(c("background"), 0.85, c("turmeric")),
+  "header (background/90 over cream)": over(c("background"), 0.9, c("cream")),
 }
 
 const checks = [
@@ -66,9 +65,12 @@ const checks = [
   // Non-text: focus ring and the primary button edge need 3:1 against what is next to them.
   ["focus ring on background", c("ring"), c("background"), 3],
   ["focus ring on card", c("ring"), c("card"), 3],
-  ["focus ring on turmeric", c("ring"), c("secondary"), 3],
+  ["focus ring on cream", c("ring"), c("secondary"), 3],
   ["primary button on background", c("primary"), c("background"), 3],
   ["primary button on card", c("primary"), c("card"), 3],
+  // Coral is only used for small marks (the beta dot), so it needs the 3:1 non-text minimum.
+  ["coral mark on background", c("coral"), c("background"), 3],
+  ["coral mark on cream", c("coral"), c("cream"), 3],
 ]
 
 let failed = 0
