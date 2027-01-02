@@ -71,6 +71,15 @@ const checks = [
   // Coral is only used for small marks (the beta dot), so it needs the 3:1 non-text minimum.
   ["coral mark on background", c("coral"), c("background"), 3],
   ["coral mark on cream", c("coral"), c("cream"), 3],
+  ["coral mark on ink", c("coral"), c("ink"), 3],
+  // The hero's beta badge.
+  ["primary text on plum-tint", c("primary"), c("plum-tint"), 4.5],
+  // The dark beta panel: white and muted text on ink, and its white button.
+  ["white on ink", "#ffffff", c("ink"), 4.5],
+  ["ink-muted on ink", c("ink-muted"), c("ink"), 4.5],
+  ["ink on white button", c("ink"), "#ffffff", 4.5],
+  ["ink on white button hover (cream)", c("ink"), c("cream"), 4.5],
+  ["white button on ink", "#ffffff", c("ink"), 3],
 ]
 
 let failed = 0
