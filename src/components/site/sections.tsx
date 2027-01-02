@@ -120,7 +120,7 @@ const AUDIENCE = ["Restaurants", "Cafés", "Bars", "Cloud kitchens"]
 const PERKS = [
   "The Essentials plan free until the public launch",
   "Help setting up your menu, tables and staff",
-  "A direct line to the founder on WhatsApp and email",
+  "A direct line to the founder during the beta",
 ]
 
 export function JoinBeta() {
